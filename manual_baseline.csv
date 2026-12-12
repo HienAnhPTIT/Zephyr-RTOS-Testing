@@ -1,0 +1,7 @@
+tag,manual_cases,total_cases,manual_seconds
+bcm.comb_ign_off,32,32,240
+bcm.comb_ign_on,32,32,310
+bcm.seq_fsm,36,36,420
+bcm.fault_recovery,28,28,330
+bcm.conflict_chord,20,20,210
+bcm.timing_edge,0,12,0

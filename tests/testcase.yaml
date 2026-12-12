@@ -1,0 +1,36 @@
+common:
+  platform_allow:
+    - native_sim/native/64
+    - esp32s3_devkitc/esp32s3/procpu
+  harness: ztest
+tests:
+  bcm.comb_ign_off:
+    tags: [bcm, bcm.comb_ign_off]
+    extra_args:
+      - CONF_FILE=prj.conf
+      - EXTRA_CFLAGS=-DBCM_TEST_GROUP=1
+  bcm.comb_ign_on:
+    tags: [bcm, bcm.comb_ign_on]
+    extra_args:
+      - CONF_FILE=prj.conf
+      - EXTRA_CFLAGS=-DBCM_TEST_GROUP=2
+  bcm.seq_fsm:
+    tags: [bcm, bcm.seq_fsm]
+    extra_args:
+      - CONF_FILE=prj.conf
+      - EXTRA_CFLAGS=-DBCM_TEST_GROUP=3
+  bcm.fault_recovery:
+    tags: [bcm, bcm.fault_recovery]
+    extra_args:
+      - CONF_FILE=prj.conf
+      - EXTRA_CFLAGS=-DBCM_TEST_GROUP=4
+  bcm.conflict_chord:
+    tags: [bcm, bcm.conflict_chord]
+    extra_args:
+      - CONF_FILE=prj.conf
+      - EXTRA_CFLAGS=-DBCM_TEST_GROUP=5
+  bcm.timing_edge:
+    tags: [bcm, bcm.timing_edge]
+    extra_args:
+      - CONF_FILE=prj.conf
+      - EXTRA_CFLAGS=-DBCM_TEST_GROUP=6

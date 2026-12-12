@@ -1,0 +1,13 @@
+# Zephyr/Twister build output and test reports
+/build/
+/twister-out/
+/out_*/
+/artifacts/
+/summary_report.md
+/summary_line.txt
+
+# Python and editor-local state
+__pycache__/
+*.py[cod]
+.venv/
+.env

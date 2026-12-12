@@ -1,0 +1,72 @@
+#include <zephyr/dt-bindings/gpio/gpio.h>
+
+/ {
+    chosen {
+        zephyr,canbus = &can_loopback0;
+    };
+
+    aliases {
+        btn-ign       = &btn_ign;
+        btn-brake     = &btn_brake;
+        btn-left      = &btn_left;
+        btn-right     = &btn_right;
+        btn-hazard    = &btn_hazard;
+        btn-fault     = &btn_fault;
+        btn-headlight = &btn_headlight;
+        btn-lock      = &btn_lock;
+        btn-wiper     = &btn_wiper;
+        btn-gear      = &btn_gear;
+
+        led-ign       = &led_ign;
+        led-brake     = &led_brake;
+        led-left      = &led_left;
+        led-right     = &led_right;
+        led-hazard    = &led_hazard;
+        led-err       = &led_err;
+        led-headlight = &led_headlight;
+        led-lock      = &led_lock;
+        led-wiper     = &led_wiper;
+        led-gear      = &led_gear;
+    };
+
+    can_loopback0: can_loopback0 {
+        compatible = "zephyr,can-loopback";
+        status = "okay";
+    };
+
+    gpio_emul0: gpio_emul {
+        compatible = "zephyr,gpio-emul";
+        gpio-controller;
+        #gpio-cells = <2>;
+        ngpios = <24>;
+        status = "okay";
+    };
+
+    buttons {
+        compatible = "gpio-keys";
+        btn_ign: button_0       { gpios = <&gpio_emul0 0 GPIO_ACTIVE_LOW>; };
+        btn_brake: button_1     { gpios = <&gpio_emul0 1 GPIO_ACTIVE_LOW>; };
+        btn_left: button_2      { gpios = <&gpio_emul0 2 GPIO_ACTIVE_LOW>; };
+        btn_right: button_3     { gpios = <&gpio_emul0 3 GPIO_ACTIVE_LOW>; };
+        btn_hazard: button_4    { gpios = <&gpio_emul0 4 GPIO_ACTIVE_LOW>; };
+        btn_fault: button_5     { gpios = <&gpio_emul0 5 GPIO_ACTIVE_LOW>; };
+        btn_headlight: button_6 { gpios = <&gpio_emul0 6 GPIO_ACTIVE_LOW>; };
+        btn_lock: button_7      { gpios = <&gpio_emul0 7 GPIO_ACTIVE_LOW>; };
+        btn_wiper: button_8     { gpios = <&gpio_emul0 8 GPIO_ACTIVE_LOW>; };
+        btn_gear: button_9      { gpios = <&gpio_emul0 9 GPIO_ACTIVE_LOW>; };
+    };
+
+    leds {
+        compatible = "gpio-leds";
+        led_ign: led_0       { gpios = <&gpio_emul0 10 GPIO_ACTIVE_HIGH>; };
+        led_brake: led_1     { gpios = <&gpio_emul0 11 GPIO_ACTIVE_HIGH>; };
+        led_left: led_2      { gpios = <&gpio_emul0 12 GPIO_ACTIVE_HIGH>; };
+        led_right: led_3     { gpios = <&gpio_emul0 13 GPIO_ACTIVE_HIGH>; };
+        led_hazard: led_4    { gpios = <&gpio_emul0 14 GPIO_ACTIVE_HIGH>; };
+        led_err: led_5       { gpios = <&gpio_emul0 15 GPIO_ACTIVE_HIGH>; };
+        led_headlight: led_6 { gpios = <&gpio_emul0 16 GPIO_ACTIVE_HIGH>; };
+        led_lock: led_7      { gpios = <&gpio_emul0 17 GPIO_ACTIVE_HIGH>; };
+        led_wiper: led_8     { gpios = <&gpio_emul0 18 GPIO_ACTIVE_HIGH>; };
+        led_gear: led_9      { gpios = <&gpio_emul0 19 GPIO_ACTIVE_HIGH>; };
+    };
+};

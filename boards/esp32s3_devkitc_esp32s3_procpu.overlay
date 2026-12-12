@@ -1,0 +1,78 @@
+#include <zephyr/dt-bindings/gpio/gpio.h>
+#include <zephyr/dt-bindings/pinctrl/esp32s3-pinctrl.h>
+
+/ {
+    chosen {
+        zephyr,canbus = &twai;
+    };
+
+    aliases {
+        btn-ign       = &btn_ign;
+        btn-brake     = &btn_brake;
+        btn-left      = &btn_left;
+        btn-right     = &btn_right;
+        btn-hazard    = &btn_hazard;
+        btn-fault     = &btn_fault;
+        btn-headlight = &btn_headlight;
+        btn-lock      = &btn_lock;
+        btn-wiper     = &btn_wiper;
+        btn-gear      = &btn_gear;
+
+        led-ign       = &led_ign;
+        led-brake     = &led_brake;
+        led-left      = &led_left;
+        led-right     = &led_right;
+        led-hazard    = &led_hazard;
+        led-err       = &led_err;
+        led-headlight = &led_headlight;
+        led-lock      = &led_lock;
+        led-wiper     = &led_wiper;
+        led-gear      = &led_gear;
+    };
+
+    buttons {
+        compatible = "gpio-keys";
+        btn_ign: button_0       { gpios = <&gpio0 4  (GPIO_PULL_UP | GPIO_ACTIVE_LOW)>; };
+        btn_brake: button_1     { gpios = <&gpio0 5  (GPIO_PULL_UP | GPIO_ACTIVE_LOW)>; };
+        btn_left: button_2      { gpios = <&gpio0 6  (GPIO_PULL_UP | GPIO_ACTIVE_LOW)>; };
+        btn_right: button_3     { gpios = <&gpio0 7  (GPIO_PULL_UP | GPIO_ACTIVE_LOW)>; };
+        btn_hazard: button_4    { gpios = <&gpio0 8  (GPIO_PULL_UP | GPIO_ACTIVE_LOW)>; };
+        btn_fault: button_5     { gpios = <&gpio0 9  (GPIO_PULL_UP | GPIO_ACTIVE_LOW)>; };
+        btn_headlight: button_6 { gpios = <&gpio0 16 (GPIO_PULL_UP | GPIO_ACTIVE_LOW)>; };
+        btn_lock: button_7      { gpios = <&gpio0 2  (GPIO_PULL_UP | GPIO_ACTIVE_LOW)>; };
+        btn_wiper: button_8     { gpios = <&gpio0 1  (GPIO_PULL_UP | GPIO_ACTIVE_LOW)>; };
+        btn_gear: button_9      { gpios = <&gpio1 10 (GPIO_PULL_UP | GPIO_ACTIVE_LOW)>; }; /* GPIO 42 */
+    };
+
+    leds {
+        compatible = "gpio-leds";
+        led_ign: led_0       { gpios = <&gpio0 10 GPIO_ACTIVE_HIGH>; };
+        led_brake: led_1     { gpios = <&gpio0 11 GPIO_ACTIVE_HIGH>; };
+        led_left: led_2      { gpios = <&gpio0 12 GPIO_ACTIVE_HIGH>; };
+        led_right: led_3     { gpios = <&gpio0 13 GPIO_ACTIVE_HIGH>; };
+        led_hazard: led_4    { gpios = <&gpio0 14 GPIO_ACTIVE_HIGH>; };
+        led_err: led_5       { gpios = <&gpio0 15 GPIO_ACTIVE_HIGH>; };
+        led_headlight: led_6 { gpios = <&gpio0 21 GPIO_ACTIVE_HIGH>; };
+        led_lock: led_7      { gpios = <&gpio1 15 GPIO_ACTIVE_HIGH>; }; /* GPIO 47 */
+        led_wiper: led_8     { gpios = <&gpio1 9  GPIO_ACTIVE_HIGH>; }; /* GPIO 41 */
+        led_gear: led_9      { gpios = <&gpio1 8  GPIO_ACTIVE_HIGH>; }; /* GPIO 40 */
+    };
+};
+
+&pinctrl {
+    twai_default: twai_default {
+        group1 {
+            pinmux = <TWAI_TX_GPIO17>, <TWAI_RX_GPIO18>;
+        };
+    };
+};
+
+&uart1 {
+    status = "disabled";
+};
+
+&twai {
+    status = "okay";
+    pinctrl-0 = <&twai_default>;
+    pinctrl-names = "default";
+};
